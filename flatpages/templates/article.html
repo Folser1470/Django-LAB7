@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ post.title }}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'design.css' %}">
+</head>
+<body>
+<img src="https://i.pinimg.com/736x/95/c1/ee/95c1ee5f19bd62cae70e39b4e0a69a07.jpg" alt="dog">
+<div class="content">
+    <h1>{{ post.title }}</h1>
+    <div class="back-link">
+        <a href="{% url 'articles' %}">← Все записи</a>
+    </div>
+    <div class="article-meta">
+        <strong>Автор:</strong> {{ post.author.username }} |
+        <strong>Дата:</strong> {{ post.created_date|date:"d.m.Y" }}
+    </div>
+
+    <div class="article-text">
+        {{ post.text|linebreaks }}
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Вход в систему</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'design.css' %}">
+</head>
+<body>
+    <div class="article-content">
+        <img src="https://i.pinimg.com/736x/95/c1/ee/95c1ee5f19bd62cae70e39b4e0a69a07.jpg" alt="Logo">
+        <div class="header">
+            <h1>Вход в систему</h1>
+        </div>
+        <div class="back-link">
+            <a href="{% url 'articles' %}">← Все записи</a>
+        </div>
+        <form method="post">
+            {% csrf_token %}
+            <input type="text" name="username" placeholder="Логин" value="{{ form.username|default:'' }}">
+            <input type="password" name="password" placeholder="Пароль">
+            <input type="submit" value="Войти">
+        </form>
+        {% if form.errors %}
+        <div class="error">
+            {% for error in form.errors %}
+                <p>Ошибка: {{ error }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+        <div class="back-link" style="text-align: right; margin-top: 20px;">
+            <a href="{% url 'register' %}">Нет аккаунта? Зарегистрироваться</a>
+        </div>
+    </div>
+</body>
+</html>

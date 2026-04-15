@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Архив статей</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'design.css' %}">
+</head>
+<body>
+<img src="https://i.pinimg.com/736x/95/c1/ee/95c1ee5f19bd62cae70e39b4e0a69a07.jpg" alt="dog">
+<div class="content">
+    <div class="header">
+        <h1>Архив статей</h1>
+    </div>
+    <div class="back-link" style="text-align: right; margin-top: 30px; margin-bottom: 20px;">
+        {% if user.is_authenticated %}
+            <span style="margin-right: 15px; font-weight: bold;">{{ user.username }}</span>
+            <a href="{% url 'logout' %}">Выйти</a>
+        {% else %}
+            <a href="{% url 'login' %}">Вход</a>
+        {% endif %}
+    </div>
+    <div class="back-link" style="text-align: right; margin-top: 30px; margin-bottom: 20px;">
+        <a href="{% url 'create_post' %}">Создать статью</a>
+    </div>
+    {% for post in posts %}
+    <div class="one-post">
+        <h3 class="post-title">
+            <a href="{% url 'get_article' article_id=post.id %}">{{ post.title }}</a>
+        </h3>
+        <div class="article-info">
+            <span class="article-author">Автор: {{ post.author.username }}</span>
+            <span class="article-created-date">Дата: {{ post.created_date|date:"d.m.Y" }}</span>
+        </div>
+        <div class="article-excerpt article-text">
+            {{ post.get_excerpt }}
+        </div>
+        <button class="fold-button">свернуть</button>
+    </div>
+    {% endfor %}
+</div>
+    <script src="{% static 'js/helloworld.js' %}"></script>
+    <script src="{% static 'js/fold-post.js' %}"></script>
+</body>
+</html>
