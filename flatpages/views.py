@@ -4,12 +4,6 @@ from .models import Article
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login, logout
 
-def index(request):
-    return render(request, 'index.html')
-
-def static_handler(request):
-    return render(request, 'static_handler.html')
-
 def archive(request):
     posts = Article.objects.all().order_by('-created_date')
     return render(request, 'archive.html', {'posts': posts})
